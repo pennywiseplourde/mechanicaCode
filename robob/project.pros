@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "unnamed",
+    "project_name": "main",
     "target": "v5",
     "templates": {
       "kernel": {
@@ -593,7 +593,8 @@
     },
     "upload_options": {
       "after": "none",
-      "icon": "pros"
+      "icon": "pros",
+      "description": "wazzup beijing"
     },
     "use_early_access": false
   }

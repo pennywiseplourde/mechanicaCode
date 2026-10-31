@@ -1,25 +1,6 @@
 #include "main.h"
 #include <cmath>
-
-pros::Controller master(pros::E_CONTROLLER_MASTER); // Makes the controller into an object called master, I think. This was automatically generated when I made the project.
-pros::Controller partner(pros::E_CONTROLLER_PARTNER); // Make a controller object incase of a partner controller
-
-signed char portFrontMotor = -16; // All of these need to be changed later to add the actual ports
-signed char portBackMotor = -17; // Integer means port, polarity means forward(+)/reversed(-)
-signed char starFrontMotor = 11;
-signed char starBackMotor = 15;
-signed char intakeMotor = 13;
-signed char portCascadeMotor = 12;
-signed char starCascadeMotor = -14;
-signed char clawMotor = 19;
-signed char clawIntakeMotor = 18;
-
-pros::MotorGroup portMG({portFrontMotor, portBackMotor}); // Creates the motor group for the port side
-pros::MotorGroup starMG({starFrontMotor, starBackMotor}); // Creates the motor group for the star side
-pros::Motor intake({intakeMotor});	// Creates the motor for the pin intake
-pros::MotorGroup cascade({portCascadeMotor, starCascadeMotor}); // Creates the motor group for the cascade lift
-pros::Motor claw({clawMotor}); // Creates the motor for the claw
-pros::Motor clawIntake({clawIntakeMotor});
+#include "mechanica.hpp"
 
 /**
  * A callback function for LLEMU's center button.
@@ -45,7 +26,7 @@ void on_center_button() {
  */
 void initialize() {
 	pros::lcd::initialize();
-	pros::lcd::set_text(1, "Hi nick");
+	pros::lcd::set_text(1, "Let it ride");
 
 	pros::lcd::register_btn1_cb(on_center_button);
 }
@@ -81,7 +62,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	for (int i = 0; i < 2; i++) { // Repeat twice
+	/* for (int i = 0; i < 2; i++) { // Repeat twice
 
 		portMG.move(80); // Move the robot forward a couple of inches
 		starMG.move(80);
@@ -101,17 +82,21 @@ void autonomous() {
 	int k = 60;
 	int j = 350;
 	int h = -80;
-	int g = 500;
+	int g = 800;
 	int f = 127;
 	int l = 300;
 
-	portMG.move(k);
-	starMG.move(-k);
+	// positive pivot for right, negative for left
+
+	drive(h);
+
+	pros::delay(100);
+
+	pivot(k);
 
 	pros::delay(j);
 
-	portMG.move(0);
-	starMG.move(0);
+	halt();
 
 	claw.move(f);
 
@@ -125,8 +110,26 @@ void autonomous() {
 
 	pros::delay(g);
 
-	portMG.move(0); // Stop moving
-	starMG.move(0);
+	portMG.move(-10);
+	starMG.move(-10);
+
+	pros::delay(100);
+
+	halt();
+
+	claw.move(f / 2);
+
+	pros::delay(l / 1.5);
+
+	claw.move(0);
+	claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	claw.brake();
+
+	clawIntake.move(-80);
+
+	pros::delay(1000);
+
+	clawIntake.move(0);
 
 	claw.move(f / 2);
 
@@ -136,13 +139,204 @@ void autonomous() {
 	claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	claw.brake();
 
-	clawIntake.move(-80);
+	portMG.move(-h);
+	starMG.move(-h);
 
 
-	portMG.move(0); // Stop moving
-	starMG.move(0);
+	pros::delay(g / 4);
 
-	return; 
+	haltAll();
+
+	// New stuff undernearth here
+
+	drive(-80);
+
+	halt();
+
+	claw.move(100);
+
+	pivot(-65);
+
+	pros::delay(230);
+
+	haltAll();
+
+	drive(-60);
+
+	pros::delay(650);
+
+	haltAll();
+
+	claw.move(-100);
+
+	pros::delay(700);
+
+	haltAll();
+
+	clawIntake.move(127);
+
+	pros::delay(1000);
+
+	haltAll(); */ 
+
+	drive(63, 400);
+
+	brake();
+
+	reverse(63, 200);
+
+	coast();
+
+	pros::delay(200);
+
+	brake();
+
+	drive(63, 400);
+
+	hold();
+
+	reverse(63, 600);
+
+	coast();
+
+	pros::delay(200);
+
+	brake();
+
+	right(63, 490);
+
+	hold();
+
+	pros::delay(100);
+
+	open(127, 280);
+
+	reverse(63, 620);
+
+	brake();
+
+	reverse(20, 100);
+
+	brake();
+
+	pros::delay(200);
+
+	drop(700);
+
+	// first pin drop
+
+	drive(63, 200);
+
+	brake();
+
+	left(63, 380);
+
+	hold();
+
+	open(127, 300);
+
+	clawIntake.move(127);
+
+	reverse(63, 690);
+
+	brake();
+
+	close(127, 310);
+
+	pros::delay(400);
+
+	open(127, 200);
+
+	/* rise(80, 830);
+
+	right(63, 560); */
+
+	right(63, 0);
+
+	rise(80, 560);
+
+	brake();
+
+	rise(80, 270);
+
+	brake();
+
+	reverse(63, 770);
+
+	brake();
+
+	reverse(20, 100);
+
+	brake();
+
+	fall(80, 350);
+
+	drop(300);
+
+	// second pin drop
+
+	hold();
+
+	clawIntake.move(-127);
+
+	cascade.move(80);
+
+	pros::delay(500);
+
+	clawIntake.brake();
+
+	cascade.brake();
+
+	drive(63, 300);
+
+	brake();
+
+	left(63, 240);
+
+	brake();
+
+	reverse(63, 810);
+
+	brake();
+
+	clawIntake.move(127);
+
+	pros::delay(100);
+
+	fall(80, 500);
+
+	close(63, 220);
+
+	pros::delay(200);
+
+	clawIntake.brake();
+
+	hold();
+
+	open(63, 300);
+
+	right(63, 0);
+
+	int j = 500;
+
+	rise(80, j);
+
+	brake();
+
+	reverse(63, 0);
+
+	rise(80, 1700 - j);
+
+	brake();
+
+	close(80, 150);
+
+	clawIntake.move(-127);
+
+	pros::delay(5000);
+	
+
+	return;
 }
 
 double srCurveMotor(auto x) {
@@ -170,10 +364,6 @@ double srCurveMotor(auto x) {
  */
 void opcontrol() {
 
-	#ifdef MANUAL_AUTO
-		autonomous();
-	#endif
-	
 	int port; // Init the variables used during the while loop
 	int star;
 	bool done = false;
@@ -233,7 +423,6 @@ void opcontrol() {
 		} else {
 			claw.move(0);
 			claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-
 			claw.brake();
 		}
 
