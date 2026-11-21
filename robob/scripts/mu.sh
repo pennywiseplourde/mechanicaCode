@@ -1,10 +1,12 @@
+#!/usr/bin/env bash
+
 set -euo pipefail
 
 if [ "$#" -eq 0 ]; then
-    echo "Error: no flags" >&2
+    echo "Error: no flags. Expected <name> <slot:optional>" >&2
     exit 1
 elif [ "$#" -ge 3 ]; then
-    echo "Error: Too many arguments" >&2
+    echo "Error: Too many arguments. Expected <name> <slot:optional>" >&2
     exit 1
 fi
 
@@ -22,9 +24,6 @@ if [ "$#" -eq 1 ]; then
     /home/king/vex/robob/scripts/upload.sh "$1"
 elif [ "$#" -eq 2 ]; then
     /home/king/vex/robob/scripts/upload.sh "$1" "$2"
-else 
-    echo "Error: Too many arguments" >&2
-    exit 1
 fi
 
 echo "---Build Done---" >&2

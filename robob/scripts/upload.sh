@@ -1,11 +1,13 @@
+#!/usr/bin/env bash
+
 set -euo pipefail
 
 flag=4
 name="program"
 
 if [ "$#" -eq 0 ]; then
-    echo "Error: No flags" >&2
-    exit 1;
+    echo "Error: No flags. Expected <name> <slot:optional>" >&2
+    exit 1
 fi
 
 if [ "$1" = "main" ]; then
@@ -22,12 +24,19 @@ else
         flag="$2"
         name="$1"
     else 
-        echo "Error: not enough flags" >&2
+        echo "Error: not enough flags. Expected <name> <slot:optional>" >&2
+        exit 1
     fi
 fi
 
-echo "---Uploading---" >&2
+if [[ "$flag" =~ ^[1-8]$ ]]; then
 
-pros upload --name "$name" --slot "$flag"
+    echo "---Uploading---" >&2
 
-echo "---Uploaded---" >&2
+    pros upload --name "$name" --slot "$flag"
+
+    echo "---Uploaded---" >&2
+else 
+    echo "Error: Invalid slot" >&2
+    exit 1;
+fi
