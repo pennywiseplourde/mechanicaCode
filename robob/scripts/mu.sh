@@ -1,40 +1,30 @@
 set -euo pipefail
 
-flag=4
-
 if [ "$#" -eq 0 ]; then
-    echo "No flag" >&2
-    exit 1;
-fi
-
-if [ "$1" = "main" ]; then
-    flag=1
-fi
-
-if [ "$1" = "test" ]; then
-    flag=3
+    echo "Error: no flags" >&2
+    exit 1
+elif [ "$#" -ge 3 ]; then
+    echo "Error: Too many arguments" >&2
+    exit 1
 fi
 
 clear
 
 echo "---Building---" >&2
 
-echo "---Cleaning---" >&2
+# make command
 
-pros make clean
+/home/king/vex/robob/scripts/make.sh clean
 
-echo "---Cleaned---" >&2
+# upload command
 
-echo "---Making---" >&2
-
-pros make
-
-echo "---Made---" >&2
-
-echo "---Uploading---" >&2
-
-pros upload --name "$1" --slot $flag
-
-echo "---Uploaded---" >&2
+if [ "$#" -eq 1 ]; then
+    /home/king/vex/robob/scripts/upload.sh "$1"
+elif [ "$#" -eq 2 ]; then
+    /home/king/vex/robob/scripts/upload.sh "$1" "$2"
+else 
+    echo "Error: Too many arguments" >&2
+    exit 1
+fi
 
 echo "---Build Done---" >&2

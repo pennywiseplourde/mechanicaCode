@@ -1,24 +1,33 @@
 set -euo pipefail
 
-flag=3
+flag=4
+name="program"
 
 if [ "$#" -eq 0 ]; then
-    echo "No flag" >&2
+    echo "Error: No flags" >&2
     exit 1;
 fi
 
 if [ "$1" = "main" ]; then
     flag=1
-fi
-
-if [ "$1" = "test" ]; then
+    name="main"
+elif [ "$1" = "test" ]; then
+    flag=2
+    name="test"
+elif [ "$1" = "new" ]; then
     flag=3
+    name="new"
+else 
+    if [ "$#" -eq 2 ]; then
+        flag="$2"
+        name="$1"
+    else 
+        echo "Error: not enough flags" >&2
+    fi
 fi
-
-clear
 
 echo "---Uploading---" >&2
 
-pros upload --name "$1" --slot $flag
+pros upload --name "$name" --slot "$flag"
 
 echo "---Uploaded---" >&2
