@@ -24,8 +24,8 @@ signed char starBackMotor = 18;
 signed char intakeMotor = 16;
 signed char portCascadeMotor = 15;
 signed char starCascadeMotor = -14;
-signed char clawMotor = 7;
-signed char clawIntakeMotor = 8;
+signed char clawMotor = 2;
+signed char clawIntakeMotor = -3;
 signed char visionPort = 9;
 signed char inertialPort = 10;
 
