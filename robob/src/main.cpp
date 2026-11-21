@@ -67,7 +67,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	drive(127, 400);
+	/* drive(127, 400);
 
 	brake();
 
@@ -219,7 +219,7 @@ void autonomous() {
 
 	clawIntake.move(-127);
 
-	pros::delay(5000);
+	pros::delay(5000); */
 
 	return;
 }
