@@ -17,9 +17,9 @@ extern "C" void drawJudgeImage();
 pros::Controller master(pros::E_CONTROLLER_MASTER); // Makes the controller into an object called master, I think. This was automatically generated when I made the project.
 pros::Controller partner(pros::E_CONTROLLER_PARTNER); // Make a controller object incase of a partner controller
 
-signed char portFrontMotor = 19; // All of these need to be changed later to add the actual ports
+signed char portFrontMotor = -19; // All of these need to be changed later to add the actual ports
 signed char portBackMotor = 20; // Integer means port, polarity means forward(+)/reversed(-)
-signed char starFrontMotor = 17;
+signed char starFrontMotor = -17;
 signed char starBackMotor = 18;
 signed char intakeMotor = 16;
 signed char portCascadeMotor = 15;
