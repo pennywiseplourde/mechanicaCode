@@ -1,18 +1,32 @@
 #pragma once
 
+#include "pros/apix.h"
+#include "liblvgl/lvgl.h"
+
+// 2 optical for toggles
+
+// 1 rotation for wrist
+
+// 1 rotation for cascade
+
+// 1 ai for goals and pins
+
+extern "C" void drawLobsterImage();
+extern "C" void drawJudgeImage();
+
 pros::Controller master(pros::E_CONTROLLER_MASTER); // Makes the controller into an object called master, I think. This was automatically generated when I made the project.
 pros::Controller partner(pros::E_CONTROLLER_PARTNER); // Make a controller object incase of a partner controller
 
-signed char portFrontMotor = -16; // All of these need to be changed later to add the actual ports
-signed char portBackMotor = -17; // Integer means port, polarity means forward(+)/reversed(-)
-signed char starFrontMotor = 11;
-signed char starBackMotor = 15;
-signed char intakeMotor = 13;
-signed char portCascadeMotor = 12;
+signed char portFrontMotor = 19; // All of these need to be changed later to add the actual ports
+signed char portBackMotor = 20; // Integer means port, polarity means forward(+)/reversed(-)
+signed char starFrontMotor = 17;
+signed char starBackMotor = 18;
+signed char intakeMotor = 16;
+signed char portCascadeMotor = 15;
 signed char starCascadeMotor = -14;
-signed char clawMotor = 19;
-signed char clawIntakeMotor = 18;
-signed char visionPort = 21;
+signed char clawMotor = 7;
+signed char clawIntakeMotor = 8;
+signed char visionPort = 9;
 signed char inertialPort = 10;
 
 pros::MotorGroup portMG({portFrontMotor, portBackMotor}); // Creates the motor group for the port side
@@ -135,3 +149,4 @@ inline void pickup (int time) {
     clawIntake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     clawIntake.brake();
 }
+

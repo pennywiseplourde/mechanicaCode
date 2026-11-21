@@ -1,6 +1,7 @@
 #include "main.h"
 #include <cmath>
 #include "mechanica.hpp"
+#include "liblvgl/lvgl.h"
 
 /**
  * A callback function for LLEMU's center button.
@@ -25,11 +26,15 @@ void on_center_button() {
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	pros::lcd::initialize();
-	pros::lcd::set_text(1, "Let it ride");
+	// pros::lcd::initialize();
+	// pros::lcd::set_text(1, "Let it ride");
 
-	pros::lcd::register_btn1_cb(on_center_button);
+	// pros::lcd::register_btn1_cb(on_center_button);
+
+	drawJudgeImage();
+
 }
+
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -62,124 +67,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	/* for (int i = 0; i < 2; i++) { // Repeat twice
-
-		portMG.move(80); // Move the robot forward a couple of inches
-		starMG.move(80);
-
-		pros::delay(600); 
-
-		portMG.move(-50); // Move the robot backward a couple of inches
-		starMG.move(-50);
-
-		pros::delay(600);
-
-	}
-
-	portMG.move(0); // Stop moving
-	starMG.move(0);
-
-	int k = 60;
-	int j = 350;
-	int h = -80;
-	int g = 800;
-	int f = 127;
-	int l = 300;
-
-	// positive pivot for right, negative for left
-
-	drive(h);
-
-	pros::delay(100);
-
-	pivot(k);
-
-	pros::delay(j);
-
-	halt();
-
-	claw.move(f);
-
-	pros::delay(l);
-
-	claw.move(0);
-
-	portMG.move(h);
-	starMG.move(h);
-
-
-	pros::delay(g);
-
-	portMG.move(-10);
-	starMG.move(-10);
-
-	pros::delay(100);
-
-	halt();
-
-	claw.move(f / 2);
-
-	pros::delay(l / 1.5);
-
-	claw.move(0);
-	claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	claw.brake();
-
-	clawIntake.move(-80);
-
-	pros::delay(1000);
-
-	clawIntake.move(0);
-
-	claw.move(f / 2);
-
-	pros::delay(l / 2);
-
-	claw.move(0);
-	claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	claw.brake();
-
-	portMG.move(-h);
-	starMG.move(-h);
-
-
-	pros::delay(g / 4);
-
-	haltAll();
-
-	// New stuff undernearth here
-
-	drive(-80);
-
-	halt();
-
-	claw.move(100);
-
-	pivot(-65);
-
-	pros::delay(230);
-
-	haltAll();
-
-	drive(-60);
-
-	pros::delay(650);
-
-	haltAll();
-
-	claw.move(-100);
-
-	pros::delay(700);
-
-	haltAll();
-
-	clawIntake.move(127);
-
-	pros::delay(1000);
-
-	haltAll(); */ 
-
-	drive(63, 400);
+	drive(127, 400);
 
 	brake();
 
@@ -229,7 +117,7 @@ void autonomous() {
 
 	brake();
 
-	left(63, 380);
+	left(63, 440);
 
 	hold();
 
@@ -237,7 +125,7 @@ void autonomous() {
 
 	clawIntake.move(127);
 
-	reverse(63, 690);
+	reverse(63, 660);
 
 	brake();
 
@@ -247,17 +135,13 @@ void autonomous() {
 
 	open(127, 200);
 
-	/* rise(80, 830);
-
-	right(63, 560); */
-
 	right(63, 0);
 
-	rise(80, 560);
+	rise(80, 600);
 
 	brake();
 
-	rise(80, 270);
+	rise(80, 310);
 
 	brake();
 
@@ -291,7 +175,7 @@ void autonomous() {
 
 	brake();
 
-	left(63, 240);
+	left(63, 260);
 
 	brake();
 
@@ -307,9 +191,7 @@ void autonomous() {
 
 	close(63, 220);
 
-	pros::delay(200);
-
-	clawIntake.brake();
+	pros::delay(250);
 
 	hold();
 
@@ -325,16 +207,19 @@ void autonomous() {
 
 	reverse(63, 0);
 
-	rise(80, 1700 - j);
+	rise(80, 1630 - j);
 
-	brake();
+	hold();
 
-	close(80, 150);
+	clawIntake.brake();
+
+	// fall(80, 250);
+
+	close(80, 100);
 
 	clawIntake.move(-127);
 
 	pros::delay(5000);
-	
 
 	return;
 }
