@@ -24,7 +24,7 @@ signed char starBackMotor = 18;
 signed char intakeMotor = 16;
 signed char portCascadeMotor = 15;
 signed char starCascadeMotor = -14;
-signed char clawMotor = 2;
+signed char clawMotor = -2;
 signed char clawIntakeMotor = -3;
 signed char visionPort = 9;
 signed char inertialPort = 10;
@@ -81,7 +81,7 @@ inline void drive (int hi, int time) {
     pros::delay(time);
 }
 
-inline void reverse (int hi, int time) {
+inline void reverse (int hi, int time = 0) {
     portMG.move(-hi);
     starMG.move(-hi);
     pros::delay(time);
@@ -148,5 +148,12 @@ inline void pickup (int time) {
     pros::delay(time);
     clawIntake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     clawIntake.brake();
+}
+
+inline void induct (int hi, int time) {
+    intake.move(hi);
+    pros::delay(time);
+    intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    intake.brake();
 }
 
