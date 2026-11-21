@@ -67,159 +67,25 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	/* drive(127, 400);
+	int HALF_SPEED = 127 / 2;
 
-	brake();
+	induct(127 / 2 * 3, 400);
 
-	reverse(63, 200);
-
-	coast();
-
-	pros::delay(200);
-
-	brake();
-
-	drive(63, 400);
-
-	hold();
-
-	reverse(63, 600);
-
-	coast();
-
-	pros::delay(200);
-
-	brake();
-
-	right(63, 490);
-
-	hold();
-
-	pros::delay(100);
-
-	open(127, 280);
-
-	reverse(63, 620);
-
-	brake();
-
-	reverse(20, 100);
-
-	brake();
-
-	pros::delay(200);
-
-	drop(700);
-
-	// first pin drop
-
-	drive(63, 200);
-
-	brake();
-
-	left(63, 440);
-
-	hold();
-
-	open(127, 300);
-
-	clawIntake.move(127);
-
-	reverse(63, 660);
-
-	brake();
-
-	close(127, 310);
-
-	pros::delay(400);
-
-	open(127, 200);
-
-	right(63, 0);
-
-	rise(80, 600);
-
-	brake();
-
-	rise(80, 310);
-
-	brake();
-
-	reverse(63, 770);
-
-	brake();
-
-	reverse(20, 100);
-
-	brake();
-
-	fall(80, 350);
-
-	drop(300);
-
-	// second pin drop
-
-	hold();
-
-	clawIntake.move(-127);
-
-	cascade.move(80);
+	pivot(HALF_SPEED);
 
 	pros::delay(500);
 
-	clawIntake.brake();
+	halt();
 
-	cascade.brake();
+	open(127, 300);
 
-	drive(63, 300);
+	reverse(HALF_SPEED, 675);
 
-	brake();
+	halt();
 
-	left(63, 260);
+	drop(100);
 
-	brake();
-
-	reverse(63, 810);
-
-	brake();
-
-	clawIntake.move(127);
-
-	pros::delay(100);
-
-	fall(80, 500);
-
-	close(63, 220);
-
-	pros::delay(250);
-
-	hold();
-
-	open(63, 300);
-
-	right(63, 0);
-
-	int j = 500;
-
-	rise(80, j);
-
-	brake();
-
-	reverse(63, 0);
-
-	rise(80, 1630 - j);
-
-	hold();
-
-	clawIntake.brake();
-
-	// fall(80, 250);
-
-	close(80, 100);
-
-	clawIntake.move(-127);
-
-	pros::delay(5000); */
+	haltAll();
 
 	return;
 }
@@ -339,8 +205,8 @@ void opcontrol() {
 		// pivot = std::round(srCurveMotor(pivot));
 
 
-		port = dir + pivot; // the math for driving/turning the drive train.
-		star = dir - pivot;
+		port = dir - pivot; // the math for driving/turning the drive train.
+		star = dir + pivot;
 
 
 		/* I use port and starboard (or star for short) when refering to the sides,
