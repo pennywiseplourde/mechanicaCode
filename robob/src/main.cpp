@@ -77,11 +77,13 @@ void autonomous() {
 
 	halt();
 
-	open(127, 300);
+	open(127, 360);
 
-	reverse(HALF_SPEED, 675);
+	reverse(HALF_SPEED - 10, 700);
 
 	halt();
+
+	pros::delay(50);
 
 	drop(100);
 
