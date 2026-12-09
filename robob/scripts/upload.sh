@@ -16,9 +16,9 @@ if [ "$1" = "main" ]; then
 elif [ "$1" = "test" ]; then
     flag=2
     name="test"
-elif [ "$1" = "new" ]; then
+elif [ "$1" = "extra" ]; then
     flag=3
-    name="new"
+    name="extra"
 else 
     if [ "$#" -eq 2 ]; then
         flag="$2"
@@ -38,5 +38,5 @@ if [[ "$flag" =~ ^[1-8]$ ]]; then
     echo "---Uploaded---" >&2
 else 
     echo "Error: Invalid slot" >&2
-    exit 1;
+    exit 1
 fi
