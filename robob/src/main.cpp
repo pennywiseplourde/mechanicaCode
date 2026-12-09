@@ -31,8 +31,45 @@ void initialize() {
 
 	// pros::lcd::register_btn1_cb(on_center_button);
 
-	drawJudgeImage();
+	drawBibiImage();
 
+	bool done = false;
+
+	/* while (!done)
+	{
+		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP))
+		{
+			autoside = autoside_::far;
+		}
+		else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN))
+		{
+			autoside = autoside_::clos;
+		}
+
+		std::string text;
+
+		if (autoside == autoside_::clos)
+		{
+			text = "close";
+		}
+		else if (autoside == autoside_::far)
+		{
+			text = "far  ";
+		}
+
+		if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A))
+		{
+			master.print(0, 0, "%s", static_cast<std::string>("Confirmed   ").c_str());
+			done = true;
+		}
+		else
+		{
+			master.print(0, 0, "Auton: %s", text.c_str());
+		}
+
+		pros::delay(50);
+	} 
+	*/
 }
 
 
@@ -52,7 +89,9 @@ void disabled() {}
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {}
+void competition_initialize() {
+
+}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -67,29 +106,15 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	int HALF_SPEED = 127 / 2;
+	/* if (autoside == autoside_::clos) {
+		auto_close();
+	} else if (autoside == autoside_::far) {
+		auto_far();
+	}
 
-	induct(127 / 2 * 3, 400);
+	return; */
 
-	pivot(HALF_SPEED);
-
-	pros::delay(500);
-
-	halt();
-
-	open(127, 360);
-
-	reverse(HALF_SPEED - 10, 700);
-
-	halt();
-
-	pros::delay(50);
-
-	drop(100);
-
-	haltAll();
-
-	return;
+	auto_close();
 }
 
 double srCurveMotor(auto x) {
@@ -116,6 +141,9 @@ double srCurveMotor(auto x) {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	master.clear_line(0);
+	pros::delay(51);
+	master.print(0, 0, "%s", static_cast<std::string>("hi nick").c_str());
 
 	int port; // Init the variables used during the while loop
 	int star;
@@ -187,7 +215,7 @@ void opcontrol() {
 			cascade.move(cascadeUpVelocity);
 		} else {
 			cascade.move(0);
-			cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+			cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 			cascade.brake();
 		}
 
